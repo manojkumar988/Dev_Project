@@ -1,0 +1,170 @@
+.main-container {
+    padding: 0px;
+    font-family: Arial, sans-serif;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.create-user-btn {
+    padding: 8px 16px;
+    cursor: pointer;
+    color: white;
+    border: none;
+    border-radius: 4px;
+}
+
+.create-user-btn button {
+    background-color: #1a4ba0;
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+
+.loading-text {
+    margin-bottom: 10px;
+}
+
+.user-table,
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #eeeeee;
+}
+
+.user-table th,
+.user-table td,
+.users-table th,
+.users-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+    color: #555;
+}
+
+.user-table tr,
+.users-table tr {
+    cursor: pointer;
+}
+
+.user-table tr:hover,
+.users-table tr:hover {
+    background-color: #f9fafb;
+}
+
+
+.users-table th {
+    background-color: #f2f4f7;
+    color: #333;
+    font-weight: 600;
+    text-align: left;
+}
+
+.no-users {
+    text-align: center;
+    padding: 15px;
+}
+
+
+.prev {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 5px;
+    gap: 10px;
+}
+
+
+.header {
+    width: 100%;
+    padding: 15px 20px;
+    background-color: #f5f5f5;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+
+.profile-photo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+.sidebar button {
+    background-color: #0b3d91;
+    color: #fff;
+    border: none;
+    outline: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+
+.table-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+}
+
+
+.modal-content input[type="text"],
+.modal-content input[type="email"],
+.modal-content input[type="password"] {
+    width: 100%;
+    padding: 5px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+.modal-content label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.modal-content button {
+    padding: 5px 10px;
+    margin-top: 5px;
+}
+
+
+.modal-content h3.create {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: black;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    display: none;
+}

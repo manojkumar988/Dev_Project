@@ -1,0 +1,154 @@
+.login-container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #f8f9fa;
+  padding: 60px 40px;
+}
+
+.login-right {
+  flex: 1;
+  background: #4f46ef; 
+}
+
+
+.login-left h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.login-left p {
+  font-size: 14px;
+  color: #6c757d;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+
+.login-form {
+  width: 100%;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.login-form input[type="email"]:focus,
+.login-form input[type="password"]:focus {
+  border-color: #4f46ef;
+}
+
+.forgot-password {
+  align-self: flex-end;
+  font-size: 13px;
+  color: #4f46ef;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+
+.login-form button {
+  padding: 12px;
+  background: #4f46ef;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.login-form button:hover {
+  background: #3730a3;
+}
+
+
+.login-divider {
+  text-align: center;
+  font-size: 13px;
+  color: #6c757d;
+   margin-bottom: 20px;
+}
+
+.login-divider span {
+  background: #f8f9fa;
+  padding: 0 10px;
+}
+
+
+.login-socials {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+  width: 370px;
+}
+
+.login-socials button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.google-btn {
+  background: #fff;
+}
+
+.apple-btn {
+  background: #fff;
+}
+
+
+.login-footer {
+  font-size: 13px;
+  color: #6c757d;
+  text-align: center;
+}
+
+.login-footer a {
+  color: #4f46ef;
+  text-decoration: none;
+}
+
+.login-footer a:hover {
+  text-decoration: underline;
+}
+.input-label {
+  display: block;      
+  margin-bottom: 10px;  
+  font-weight: 500;     
+}
+
+.input-label input {
+  display: block;       
+  width: 100%;        
+  margin-top: 5px;     
+  padding: 10px;        
+  font-size: 16px;
+}

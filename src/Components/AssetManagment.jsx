@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import "./MainPage.css";
+import './MainPage.css'
 
 const API = "http://127.0.0.1:8000";
 const TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyOWQ1MGE4ZC1hYWY3LTQ5ODQtOTVlMy03YzlkOGU0Y2JiNWYiLCJleHAiOjE3NjgzNDY1NzV9.zR3Xn-ZEE_HYb6uthgWGkFEj0jWwhLTkQ_Cr3zOTdLw";
@@ -23,7 +23,6 @@ const AssetManagment = () => {
     const indexOfLastUser = currentPage * usersPerPage;
     const indexOfFirstUser = indexOfLastUser - usersPerPage;
     // const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
-
 
 
     const [totalPages, setTotalPages] = useState(1);
@@ -91,19 +90,6 @@ const AssetManagment = () => {
             .catch(err => console.error("Fetch users error:", err));
     }, [currentPage]);
 
-    // useEffect(() => {
-    //     fetch(`${API}/users?offset=${(currentPage - 1) * usersPerPage}&limit=${usersPerPage}`, {
-    //         headers: { Authorization: `Bearer ${TOKEN}` }
-    //     })
-    //         .then(res => res.json())
-    //         .then(data => {
-    //             setUsers(data.users || []);
-    //             setTotalUsers(data.total || 0);
-    //         })
-    //         .catch(err => console.error("Fetch users error:", err));
-    // }, [currentPage]);
-
-
     useEffect(() => {
         fetch(`${API}/roles?offset=${(roleCurrentPage - 1) * rolesPerPage}&limit=${rolesPerPage}`, {
             headers: { Authorization: `Bearer ${TOKEN}` }
@@ -115,12 +101,6 @@ const AssetManagment = () => {
             })
             .catch(err => console.error("Fetch roles error:", err));
     }, [roleCurrentPage]);
-
-
-
-
-
-
 
     useEffect(() => {
         fetch(`${API}/assets?offset=0&limit=1000`, {
@@ -135,7 +115,7 @@ const AssetManagment = () => {
             .catch(err => console.error("Fetch assets for counts error:", err));
     }, []);
 
-    // this is orignall one of asset useffect
+
     useEffect(() => {
         fetch(`${API}/assets?offset=${(assetCurrentPage - 1) * assetsPerPage}&limit=${assetsPerPage}`, {
             headers: { Authorization: `Bearer ${TOKEN}` }
@@ -147,40 +127,6 @@ const AssetManagment = () => {
             })
             .catch(err => console.error("Fetch assets error:", err));
     }, [assetCurrentPage]);
-
-
-
-    // useEffect(() => {
-    //     fetch(
-    //         `${API}/roles?offset=${(roleCurrentPage - 1) * rolesPerPage}&limit=${rolesPerPage}`,
-    //         {
-    //             headers: { Authorization: `Bearer ${TOKEN}` }
-    //         }
-    //     )
-    //         .then(res => res.json())
-    //         .then(data => {
-    //             setRoles(data.roles);
-    //             setTotalRolePages(Math.ceil(data.total / rolesPerPage));
-    //         })
-    //         .catch(err => console.error("Fetch roles error:", err));
-    // }, [roleCurrentPage]);
-
-
-    // useEffect(() => {
-    //     fetch(
-    //         `${API}/assets?offset=${(assetCurrentPage - 1) * assetsPerPage}&limit=${assetsPerPage}`,
-    //         {
-    //             headers: { Authorization: `Bearer ${TOKEN}` }
-    //         }
-    //     )
-    //         .then(res => res.json())
-    //         .then(data => {
-    //             setAssets(data.assets);
-    //             setTotalAssetPages(Math.ceil(data.total / assetsPerPage));
-    //         })
-    //         .catch(err => console.error("Fetch assets error:", err));
-    // }, [assetCurrentPage]);
-
 
     useEffect(() => {
         if (showRoleModal) {
@@ -410,33 +356,6 @@ const AssetManagment = () => {
                             </table>
                         </div>
 
-                        {/* <ul className="pagination justify-content-end p-2">
-                            <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-                                <button className="page-link" onClick={() => setCurrentPage(Math.max(currentPage - 1, 1))}>
-                                    &lt;
-                                </button>
-                            </li>
-
-                            {(() => {
-                                const totalPages = Math.ceil(totalUsers / usersPerPage);
-                                const pages = [];
-                                pages.push(1);
-                                for (let i = 2; i <= Math.min(currentPage + 1, totalPages - 1); i++) pages.push(i);
-                                if (!pages.includes(totalPages)) pages.push(totalPages);
-
-                                return pages.map(num => (
-                                    <li key={num} className={`page-item ${currentPage === num ? "active" : ""}`}>
-                                        <button className="page-link" onClick={() => setCurrentPage(num)}>{num}</button>
-                                    </li>
-                                ));
-                            })()}
-
-                            <li className={`page-item ${currentPage === Math.ceil(totalUsers / usersPerPage) ? "disabled" : ""}`}>
-                                <button className="page-link" onClick={() => setCurrentPage(Math.min(currentPage + 1, Math.ceil(totalUsers / usersPerPage)))}>
-                                    &gt;
-                                </button>
-                            </li>
-                        </ul> */}
                         <ul className="pagination justify-content-end p-2 gap-1">
                             <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
                                 <button
@@ -603,23 +522,6 @@ const AssetManagment = () => {
                                         <th>Active</th>
                                     </tr>
                                 </thead>
-                                {/* <tbody>
-                                    {(roles || []).length > 0 ? (
-                                        (roles || []).map(r => (
-                                            <tr key={r.role_id}>
-                                                <td>{r.role_id}</td>
-                                                <td>{r.role_name}</td>
-                                                <td>{r.version}</td>
-                                                <td>{r.is_active ? "Yes" : "No"}</td>
-                                            </tr>
-                                        ))
-                                    ) : (
-                                        <tr>
-                                            <td colSpan="4" className="text-center">No roles found</td>
-                                        </tr>
-                                    )}
-
-                                </tbody> */}
                                 <tbody>
                                     {(roles || []).length > 0 ? (
                                         (roles || []).map((r) => (
@@ -1178,8 +1080,6 @@ const AssetManagment = () => {
                         </div>
                     </div>
                 )}
-
-
 
                 {active === "dashboard" && (
                     <>
